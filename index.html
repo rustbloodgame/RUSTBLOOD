@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RUSTBLOOD — Dark Bio-Steampunk Tactical RPG</title>
+  <meta name="description" content="Depth -90 m. A grim underground bio-steampunk tactical RPG with lethal choices, bio-crystalline combat trade-offs, and 10 languages.">
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: #141419;
+      --border: #2c241e;
+      --bronze: #b87d4b;
+      --bronze-dim: #7c5230;
+      --crystal: #9d4edd;
+      --text: #e2dfd9;
+      --muted: #98938b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #1a1222 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 40px;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.14em; font-size: 1.1rem; color: var(--bronze); }
+    .lang-switch button {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lang-switch button.active { color: var(--text); border-color: var(--bronze); }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 36px 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d7aefb;
+      border: 1px solid rgba(157, 78, 221, 0.45);
+      padding: 4px 10px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f3ece2;
+    }
+    .subtitle { font-size: 1.12rem; color: var(--muted); max-width: 660px; margin: 0 0 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--bronze);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary { background: var(--bronze); color: #0b0b0e; }
+    .btn-primary:hover { transform: translateY(-1px); background: #cc8c56; }
+    .btn-secondary { background: transparent; color: var(--text); border-color: var(--bronze-dim); }
+    .btn-secondary:hover { border-color: var(--bronze); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-bottom: 36px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; color: var(--bronze); font-size: 1rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+    .socials span { color: var(--muted); font-size: 0.9rem; margin-right: 6px; }
+    .socials a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--bronze-dim); font-size: 0.92rem; }
+    .socials a:hover { border-color: var(--crystal); color: #e2c2ff; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+    footer a:hover { color: var(--text); }
+    [data-lang="uk"] { display: none; }
+    body.uk [data-lang="en"] { display: none; }
+    body.uk [data-lang="uk"] { display: block; }
+    body.uk span[data-lang="uk"], body.uk a[data-lang="uk"] { display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">RUSTBLOOD</div>
+      <div class="lang-switch">
+        <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button type="button" id="btn-uk" onclick="setLang('uk')">UK</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="tag" data-lang="en">Bio-Steampunk Tactical RPG · 10 Languages</div>
+      <div class="tag" data-lang="uk">Біо-стімпанк тактична RPG · 10 мов</div>
+
+      <h1>RUSTBLOOD</h1>
+
+      <p class="subtitle" data-lang="en">
+        Depth −90 m. After a catastrophic blast in the sealed mines leaves your right hand crystallized and your forearm fused in slag, survive tactical 3D hex combat and lethal choices where one wrong word can kill you.
+      </p>
+      <p class="subtitle" data-lang="uk">
+        Глибина −90 м. Після вибуху в герметичних шахтах ваша права кисть вростає живим біо-кристалом, а передпліччя сплавлюється зі шлаком. Виживіть у 3D-боях на гексах і серед смертельних рішень.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer" data-lang="en">Steam Page (Coming Soon)</a>
+        <a class="btn btn-primary" href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer" data-lang="uk">Сторінка в Steam (Скоро)</a>
+
+        <a class="btn btn-secondary" href="https://donatello.to/Rustblood" target="_blank" rel="noopener noreferrer" data-lang="en">Support Development (Donatello)</a>
+        <a class="btn btn-secondary" href="https://donatello.to/Rustblood" target="_blank" rel="noopener noreferrer" data-lang="uk">Підтримати розробку (Donatello)</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 data-lang="en">Tactical 3D Hex Combat</h3>
+        <h3 data-lang="uk">Тактика на 3D-гексах</h3>
+        <p data-lang="en">Turn-based encounters where positioning, armor penetration, and the volatile balance between crystal and brass decide who walks out alive.</p>
+        <p data-lang="uk">Покрокові сутички, де позиціонування, пробиття броні та небезпечний баланс між кристалом і латунню вирішують, хто вийде живим.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="en">Lethal Choices</h3>
+        <h3 data-lang="uk">Смертельні вибори</h3>
+        <p data-lang="en">Grey-morality alliances and unforgiving dialogue branches across 4 acts. Greed or carelessness can kill you on the spot.</p>
+        <p data-lang="uk">Сіра мораль і жорсткі діалогові розвилки крізь 4 акти. Жадібність або необережність можуть вбити миттєво.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="en">10 Languages</h3>
+        <h3 data-lang="uk">10 мов на старті</h3>
+        <p data-lang="en">Full text localization in English, Ukrainian, German, Polish, French, Spanish, Portuguese (BR), Chinese, Japanese, and Korean.</p>
+        <p data-lang="uk">Повна текстова локалізація українською, англійською, німецькою, польською, французькою, іспанською, португальською, китайською, японською та корейською.</p>
+      </div>
+    </section>
+
+    <section class="socials">
+      <span data-lang="en">Follow Development:</span>
+      <span data-lang="uk">Слідкувати за розробкою:</span>
+      <a href="https://bsky.app/profile/rustblood.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
+      <a href="https://www.youtube.com/@Rustbloodgame" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.reddit.com/user/Rustbloodgame" target="_blank" rel="noopener noreferrer">Reddit</a>
+      <a href="https://www.tiktok.com/@rustblood3" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://donatello.to/Rustblood" target="_blank" rel="noopener noreferrer">Donatello</a>
+      <a href="mailto:rustbloodgame@gmail.com">Email</a>
+    </section>
+
+    <footer>
+      <div>© 2026 Orlov Oleh — RUSTBLOOD. All rights reserved.</div>
+      <div>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="eula.html">EULA</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('uk', lang === 'uk');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-uk').classList.toggle('active', lang === 'uk');
+    }
+  </script>
+</body>
+</html>
